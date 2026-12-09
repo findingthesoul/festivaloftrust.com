@@ -2,19 +2,10 @@
  * Campaign links: festivaloftrust.com/campaign/[slug], forwarded to a
  * crowdfunding page elsewhere.
  *
- * The address is ours and stays put; the destination may move. A festival can
- * hold several, one per round or per channel.
+ * A property of the festival: one address, one destination. The address is
+ * ours and stays put; the destination may move.
  */
 import { serverSupabase } from "@/lib/supabase/server";
-
-export type Campaign = {
-  id: string;
-  festival_id: string;
-  slug: string;
-  target_url: string;
-  visits: number;
-  created_at: string;
-};
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,58}[a-z0-9]$/;
 
@@ -65,67 +56,7 @@ export function suggestSlug(marker: string, startsOn: string | null): string {
   return `${base}${String(year).padStart(2, "0")}`;
 }
 
-export async function campaignsFor(festivalId: string): Promise<Campaign[]> {
-  const supabase = await serverSupabase();
-  const { data, error } = await supabase
-    .from("festival_campaign")
-    .select("id, festival_id, slug, target_url, visits, created_at")
-    .eq("festival_id", festivalId)
-    .order("created_at", { ascending: true });
-  if (error) {
-    console.error("[campaigns] could not read", error.message);
-    return [];
-  }
-  return (data ?? []) as Campaign[];
-}
-
-/** Postgres says 23505 when the unique index refuses a slug. */
-function explain(error: { code?: string; message: string }): string {
-  if (error.code === "23505") return "that address is already taken";
-  return error.message;
-}
-
-export async function addCampaign(
-  festivalId: string,
-  slug: string,
-  targetUrl: string,
-): Promise<{ error?: string }> {
-  const supabase = await serverSupabase();
-  const { error } = await supabase
-    .from("festival_campaign")
-    .insert({ festival_id: festivalId, slug, target_url: targetUrl });
-  return error ? { error: explain(error) } : {};
-}
-
-/** Scoped to the festival as well as the id, so a stray id changes nothing. */
-export async function updateCampaign(
-  festivalId: string,
-  id: string,
-  fields: { slug: string; target_url: string },
-): Promise<{ error?: string }> {
-  const supabase = await serverSupabase();
-  const { error } = await supabase
-    .from("festival_campaign")
-    .update(fields)
-    .eq("id", id)
-    .eq("festival_id", festivalId);
-  return error ? { error: explain(error) } : {};
-}
-
-export async function deleteCampaign(
-  festivalId: string,
-  id: string,
-): Promise<{ error?: string }> {
-  const supabase = await serverSupabase();
-  const { error } = await supabase
-    .from("festival_campaign")
-    .delete()
-    .eq("id", id)
-    .eq("festival_id", festivalId);
-  return error ? { error: error.message } : {};
-}
-
-/** Count the visit and return the destination, or null for no such link. */
+/** Where a campaign address forwards, or null for no such link. */
 export async function followCampaign(slug: string): Promise<string | null> {
   if (!isValidSlug(slug)) return null;
   const supabase = await serverSupabase();

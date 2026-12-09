@@ -67,6 +67,10 @@ export type Festival = {
   /** The Thread structure this festival is built from. Applied at publish. */
   thread_template_id: string | null;
 
+  /** festivaloftrust.com/campaign/[campaign_slug] forwards to campaign_url. */
+  campaign_slug: string | null;
+  campaign_url: string | null;
+
   /**
    * Bumped by the touch_updated_at trigger on every write. The settings form
    * keys off it so a save actually re-renders — see event-settings.tsx.
@@ -77,7 +81,7 @@ export type Festival = {
 // One string literal, not a concatenation: supabase-js reads this at type
 // level to shape the row, and it can only do that for a literal.
 const COLUMNS =
-  "id, marker, name, status, summary, place, starts_on, cover_url, fibre_run_id, host_org_id, thread_id, thread_slug, owner_id, created_at, timezone, language, requires_approval, public_interaction, share_participants_public, share_participants_participants, capacity, is_public_listed, show_public_agenda, thread_template_id, updated_at";
+  "id, marker, name, status, summary, place, starts_on, cover_url, fibre_run_id, host_org_id, thread_id, thread_slug, owner_id, created_at, timezone, language, requires_approval, public_interaction, share_participants_public, share_participants_participants, capacity, is_public_listed, show_public_agenda, thread_template_id, campaign_slug, campaign_url, updated_at";
 
 /**
  * The festivals this person actually works on.
@@ -394,6 +398,9 @@ export type EventSettings = {
    * offering it once the page exists.
    */
   thread_template_id: string | null;
+  /** Stays here, like the note: the crowdfunding link and its address. */
+  campaign_slug: string | null;
+  campaign_url: string | null;
 };
 
 /**
@@ -438,7 +445,12 @@ export async function saveEventSettings(
     .update(input)
     .eq("id", festival.id)
     .select("id");
-  if (error) return { error: error.message };
+  if (error) {
+    // The marker has its own path; the only other unique field saved here is
+    // the campaign address.
+    if (error.code === "23505") return { error: "that campaign address is already taken" };
+    return { error: error.message };
+  }
   if (!data || data.length === 0) {
     return {
       error:

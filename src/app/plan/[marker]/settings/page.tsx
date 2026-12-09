@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { collaborators } from "@/lib/festivals";
-import { campaignsFor, suggestSlug } from "@/lib/campaigns";
 import { listThreadTemplates, type FibreThreadTemplate } from "@/lib/fibre";
 import { currentUser } from "@/lib/supabase/server";
 import { FestivalHeader } from "../festival-header";
 import { festivalFor } from "../guard";
 import { Collaborators } from "./collaborators";
-import { Campaigns } from "./campaigns";
 import { EventSettings } from "./event-settings";
 import { card } from "@/components/ui";
 import { DeleteFestival } from "./delete-festival";
@@ -45,16 +43,11 @@ export default async function Page({
       return { templates: [], templatesProblem: "could not reach The Fibre just now" };
     }
   })();
-  const [{ members, invites }, user, tpl, campaigns] = await Promise.all([
+  const [{ members, invites }, user, tpl] = await Promise.all([
     collaborators(festival.id),
     currentUser(),
     templatesFetch,
-    campaignsFor(festival.id),
   ]);
-  const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://festivaloftrust.com").replace(
-    /\/$/,
-    "",
-  );
   if (!user) notFound();
   const { templates, templatesProblem } = tpl;
 
@@ -73,14 +66,6 @@ export default async function Page({
             templates={templates}
             templatesProblem={templatesProblem}
             part="event"
-          />
-        </section>
-        <section className={`${card} p-5 sm:p-7`}>
-          <Campaigns
-            marker={marker}
-            campaigns={campaigns}
-            site={site}
-            suggestion={suggestSlug(marker, festival.starts_on)}
           />
         </section>
         <section className={`${card} p-5 sm:p-7`}>

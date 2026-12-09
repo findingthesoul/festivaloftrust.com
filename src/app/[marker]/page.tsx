@@ -271,6 +271,27 @@ export default async function Page({
             )}
           </div>
 
+          {/* The crowdfunding campaign, when the festival has one. Through
+              our own /campaign address, so the destination can move without
+              touching this page. */}
+          {festival.campaign_slug && festival.campaign_url && (
+            <div className="border-ink/15 mt-6 rounded-xl border bg-white/50 p-6 sm:p-7">
+              <h2 className="text-xl font-bold">Support this festival</h2>
+              <p className="text-ink/60 mt-3 text-sm leading-relaxed">
+                This festival is crowdfunded. Every contribution helps make
+                the day possible.
+              </p>
+              <a
+                href={`/campaign/${festival.campaign_slug}`}
+                target="_blank"
+                rel="noopener"
+                className="bg-ink text-cream mt-5 inline-block rounded-lg px-5 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
+              >
+                Go to the campaign
+              </a>
+            </div>
+          )}
+
           {/* Who invites you, in their own words — written in settings. */}
           {festival.organiser_note && (
             <div className="border-ink/15 mt-6 rounded-xl border bg-white/50 p-6 sm:p-7">
