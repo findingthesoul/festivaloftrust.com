@@ -280,6 +280,44 @@ export function EventSettings({
           />
         </Field>
 
+        {/* The crowdfunding campaign. Set, it becomes a short address on
+            this site and a button on the event page. */}
+        <Field
+          label="Crowdfunding campaign"
+          htmlFor="campaign_url"
+          className="sm:col-span-2"
+          hint="The campaign page, for example on voordekunst.nl. The event page gets a button to it. Leave empty for none."
+        >
+          <input
+            id="campaign_url"
+            name="campaign_url"
+            type="url"
+            defaultValue={festival.campaign_url ?? ""}
+            placeholder="https://www.voordekunst.nl/projecten/..."
+            className={input}
+          />
+        </Field>
+
+        <Field
+          label="Campaign address"
+          htmlFor="campaign_slug"
+          className="sm:col-span-2"
+          hint="The short link to share. Point the campaign somewhere new later and this link still works. Left empty, one is made from the festival address and year."
+        >
+          <div className="border-ink/20 focus-within:border-ink/40 focus-within:ring-ink/[0.06] flex items-center rounded-lg border bg-white pl-3.5 transition-colors focus-within:ring-4">
+            <span className="text-ink/45 shrink-0 text-base">festivaloftrust.com/campaign/</span>
+            <input
+              id="campaign_slug"
+              name="campaign_slug"
+              defaultValue={festival.campaign_slug ?? ""}
+              placeholder="lwandle27"
+              autoCapitalize="none"
+              spellCheck={false}
+              className="w-full bg-transparent py-2.5 pr-3.5 text-base outline-none"
+            />
+          </div>
+        </Field>
+
         <Field label="Opening it" htmlFor="public_interaction">
           <select
             id="public_interaction"
