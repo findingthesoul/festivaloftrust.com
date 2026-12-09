@@ -18,6 +18,14 @@ import {
   updateAgendaItem,
   deleteAgendaItem,
 } from "@/lib/festivals";
+import {
+  addCampaign,
+  checkTarget,
+  cleanSlug,
+  deleteCampaign,
+  isValidSlug,
+  updateCampaign,
+} from "@/lib/campaigns";
 
 /**
  * Every action re-checks the caller's role.
@@ -371,4 +379,59 @@ export async function releaseLogo(marker: string): Promise<{ error?: string }> {
   revalidatePath(`/plan/${marker}/settings`);
   revalidatePath(`/plan/${marker}/webpage`);
   return {};
+}
+
+/**
+ * Campaign links. Slug and destination are read out of the form and checked
+ * here; the database checks both again and holds the uniqueness rule.
+ */
+function campaignFields(
+  formData: FormData,
+): { slug: string; target_url: string } | { error: string } {
+  const slug = cleanSlug(String(formData.get("slug") ?? ""));
+  if (!isValidSlug(slug)) {
+    return { error: "the address needs at least two letters or numbers" };
+  }
+  const target = checkTarget(String(formData.get("target_url") ?? ""));
+  if ("error" in target) return target;
+  return { slug, target_url: target.url };
+}
+
+export async function addCampaignLink(
+  marker: string,
+  formData: FormData,
+): Promise<{ error?: string }> {
+  const festival = await organiserOf(marker);
+  if (!festival) return { error: "not yours to change" };
+  const fields = campaignFields(formData);
+  if ("error" in fields) return fields;
+  const r = await addCampaign(festival.id, fields.slug, fields.target_url);
+  revalidatePath(`/plan/${marker}/settings`);
+  return r;
+}
+
+export async function saveCampaignLink(
+  marker: string,
+  formData: FormData,
+): Promise<{ error?: string }> {
+  const festival = await organiserOf(marker);
+  if (!festival) return { error: "not yours to change" };
+  const id = String(formData.get("id") ?? "");
+  if (!id) return { error: "which link?" };
+  const fields = campaignFields(formData);
+  if ("error" in fields) return fields;
+  const r = await updateCampaign(festival.id, id, fields);
+  revalidatePath(`/plan/${marker}/settings`);
+  return r;
+}
+
+export async function removeCampaignLink(
+  marker: string,
+  id: string,
+): Promise<{ error?: string }> {
+  const festival = await organiserOf(marker);
+  if (!festival) return { error: "not yours to change" };
+  const r = await deleteCampaign(festival.id, id);
+  revalidatePath(`/plan/${marker}/settings`);
+  return r;
 }

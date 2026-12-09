@@ -10,6 +10,7 @@ const RESERVED = new Set([
   "about",
   "api",
   "brand-guide",
+  "campaign",
   "contact",
   "for-organisations",
   "for-society",
