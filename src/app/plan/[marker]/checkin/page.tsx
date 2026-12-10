@@ -1,3 +1,4 @@
+import { registrationEnded } from "@/lib/fibre";
 import type { Metadata } from "next";
 import { festivalFor } from "../guard";
 import { FestivalHeader } from "../festival-header";
@@ -34,7 +35,7 @@ export default async function Page({
   const guests: DoorGuest[] = [];
   for (const e of people) {
     if (e.awaiting_approval) continue;
-    if (e.status === "declined" || e.status === "cancelled") continue;
+    if (registrationEnded(e.status)) continue;
     const email = (e.email ?? "").toLowerCase();
     const book = email ? bookByEmail.get(email) : undefined;
     if (book) seen.add(book.id);

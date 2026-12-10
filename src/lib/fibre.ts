@@ -565,3 +565,13 @@ export async function checkinEnrolment(
     body: { undo },
   });
 }
+
+/**
+ * Has this registration ended? The Thread says `declined` for an application
+ * turned down and `dropped` for a registration cancelled (or declined after
+ * it was accepted); `cancelled` is kept for older rows. None of them is a
+ * guest: not on the list, not at the door, not on the public page.
+ */
+export function registrationEnded(status: string | null | undefined): boolean {
+  return status === "declined" || status === "dropped" || status === "cancelled";
+}
