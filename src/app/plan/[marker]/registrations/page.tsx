@@ -1,3 +1,4 @@
+import { registrationEnded } from "@/lib/fibre";
 import type { Metadata } from "next";
 import { festivalFor } from "../guard";
 import { FestivalHeader } from "../festival-header";
@@ -35,7 +36,7 @@ export default async function Page({ params }: { params: Promise<{ marker: strin
   );
   const seen = new Set<string>();
   const admittedOrWaiting = people.filter(
-    (e) => e.status !== "declined" && e.status !== "cancelled",
+    (e) => !registrationEnded(e.status),
   );
   const rows: GuestRow[] = admittedOrWaiting.map((e) => {
     const email = (e.email ?? "").toLowerCase();

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { accessTo, festivalByMarker } from "@/lib/festivals";
-import { checkinEnrolment, resolveCheckin } from "@/lib/fibre";
+import { checkinEnrolment, registrationEnded, resolveCheckin } from "@/lib/fibre";
 import { bookSupabase } from "@/lib/supabase/service";
 
 /**
@@ -106,8 +106,12 @@ export async function checkInThreadCode(
   if (!festival) return { error: "not yours" };
   try {
     const ticket = await resolveCheckin(code);
-    if (ticket.status === "declined") {
-      return { error: `${ticket.full_name ?? "This guest"} was declined — not admitted.` };
+    if (registrationEnded(ticket.status)) {
+      return {
+        error: `${ticket.full_name ?? "This guest"}'s registration was ${
+          ticket.status === "declined" ? "declined" : "cancelled"
+        }. Not admitted.`,
+      };
     }
     // A ticket only opens the door once. The second scan is the red screen:
     // same QR shown twice is exactly what a door wants to notice.
