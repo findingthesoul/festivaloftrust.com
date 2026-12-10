@@ -7,6 +7,7 @@ import { ActionBar, Field, Toggle, input, primary, quiet } from "@/components/ui
 import { MarkerField } from "./marker-field";
 import { WysiwygArea } from "./wysiwyg-area";
 import type { Festival } from "@/lib/festivals";
+import { TIMEZONE_GROUPS } from "@/lib/timezones";
 import type { FibreThreadTemplate } from "@/lib/fibre";
 
 /**
@@ -194,14 +195,28 @@ export function EventSettings({
           />
         </Field>
 
-        <Field label="Timezone" htmlFor="timezone">
-          <input
+        <Field label="Timezone" htmlFor="timezone" hint="Pick the place nearest the festival.">
+          <select
             id="timezone"
             name="timezone"
             defaultValue={festival.timezone}
             className={input}
-            placeholder="Europe/Amsterdam"
-          />
+          >
+            {/* A zone saved before this list existed keeps its own option,
+                so opening the form never silently changes it. */}
+            {!TIMEZONE_GROUPS.some((g) => g.zones.some(([z]) => z === festival.timezone)) && (
+              <option value={festival.timezone}>{festival.timezone}</option>
+            )}
+            {TIMEZONE_GROUPS.map((g) => (
+              <optgroup key={g.region} label={g.region}>
+                {g.zones.map(([zone, label]) => (
+                  <option key={zone} value={zone}>
+                    {label}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
         </Field>
 
         <Field label="Language" htmlFor="language">
