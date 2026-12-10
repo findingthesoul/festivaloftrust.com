@@ -1,167 +1,171 @@
-# Brief: The Thread as the one source for an event
+# Brief: The Thread as the one source for events and the people who come
 
-_Written 2026-12-10, after putting the first festival (Lwandle, 16 June 2027)
-live and testing registration end to end._
+_Written 2026-12-10. Festival of Trust is the worked example throughout: the
+first app built on The Thread from outside, and the first event (Lwandle,
+16 June 2027) put live through it. Every ask below is meant for every
+workspace and every app; the example only shows where it hurt first._
 
 ## The principle
 
-An event and the people who come to it live in The Thread. festivaloftrust.com
-is a window on it and a workflow around it: planning, organisers, hosts, the
-public page. It should hold no second copy of anything The Thread already
-holds.
+An event, its registrations, its tickets and its messages live in The Thread,
+once. Anything else, a workspace's own site or an app built on the platform,
+is a window and a workflow around it. It should never need its own copy of
+what The Thread holds.
 
-Today it does, in four places. Each copy exists because The Thread had no door
-for the app, not because the site wanted its own:
+Whenever an app keeps a copy, it is because The Thread had no door for it.
+The two copies then drift, and the person who registered falls between them.
 
-| Copy on the site | Why it exists | Door it waits for |
-|---|---|---|
-| `festival_attendee`, the guest book | the app key may not read a registrant's name, email or phone | §2 |
-| `festival_agenda_item` | the app key cannot read or write a thread's agenda | §6 |
-| event settings mirrored on `festival` | the thread does not exist until publishing | stays, see below |
-| "registration open" on `festival` | `status` means both "visible" and "open" | §3 |
-
-The event settings are the one honest copy: a festival is planned before it
-has a thread. Once published, the site writes through and should read back from
-The Thread rather than trust its own columns.
-
-What the double bookkeeping already cost, found while testing:
-
-1. Five test registrations, removable in neither place. The site's copy could
-   be deleted by hand in SQL; The Thread's cannot be removed at all (§1).
-2. Only two of the five existed on the site, because three registered outside
-   its form. Two lists of the same guests, disagreeing.
-3. The festival is live on the site and listed publicly, while The Thread shows
-   it as a draft (§3).
+> **Example.** festivaloftrust.com keeps four copies today: its own guest book
+> (registrant names, emails, phones), its own agenda, a mirror of the event
+> settings, and its own "registration open" switch with a cron job to flip it.
+> In the first live test, five test registrations could be removed in neither
+> place, and the two guest lists disagreed: two registrations in one, five in
+> the other.
 
 ## 1. Cancelling a registration
 
-**Missing entirely.** Neither the thread's Registrations panel, the Enrolments
-page, nor a single enrolment's detail offers it. Mark completed, certificates
-and email are there; undo is not.
+**Today:** an enrolment can be completed and certified, never undone. Not in
+the thread's registrations panel, not on the Enrolments page, not in a single
+enrolment's detail.
 
-**The ask**
+**For The Thread, any workspace:**
 
-- In The Thread: a **Cancel registration** action on an enrolment, single and
-  in bulk (the Enrolments page already has a selection bar).
-- Status `cancelled`, kept rather than deleted, so the history and any payment
-  record stay. A cancelled enrolment:
+- **Cancel registration** on an enrolment, single and in bulk (the Enrolments
+  page already has a selection bar).
+- Status `cancelled`, kept, not deleted: history and payment records stay.
+- A cancelled enrolment:
   - frees its place against `capacity`;
-  - stops all scheduled messages for that person on that thread;
-  - invalidates the ticket, so the QR fails at the door with "cancelled";
-  - disappears from public and participant lists of who is coming.
-- A choice when cancelling: notify the person or not, with an editable
-  message. A test registration needs no email; a real one does.
-- The person can cancel themselves, from the link in their ticket email.
-- The same action for apps:
-  `POST /apps/:slug/thread/enrolments/:id/cancel`, behind a scope
-  (`manage:enrolments`), limited to threads the workspace owns.
+  - stops every scheduled message to that person on that thread;
+  - invalidates the ticket, so the door scan says "cancelled";
+  - drops out of public and participant lists of who is coming.
+- When cancelling, the organiser chooses: notify the person or not, with an
+  editable message. A test or a duplicate needs no email; a real person does.
+- The person can cancel themselves from the link in their confirmation or
+  ticket email.
+- On a paid thread: cancelling opens the refund decision rather than making
+  it, under the workspace's refund policy.
 
-**Open question:** does `decline` (already exposed to app keys) work on an
-enrolment that was never pending? If it does, it is close to cancel but means
-something else ("we turned you down"). Better a separate verb than overloading
-it.
+**For apps:** `POST /apps/:slug/thread/enrolments/:id/cancel`, behind a scope
+(`manage:enrolments`), limited to threads the workspace owns.
+
+**Decision to make:** keep `decline` ("we turned you down") and `cancel`
+("this registration ends") as separate verbs. They read differently to the
+person receiving the email.
 
 ## 2. Registrations readable by the app that collected them
 
-The data wall keeps registrant details from app keys. Right as a default. But
-festivaloftrust.com receives name, email and phone first hand, in its own form,
-under its own privacy statement. That is why it keeps the guest book: the
-organiser's guest list and the door check need names.
+**Today:** the data wall keeps registrant details from app keys. Right as a
+default. But an app with its own registration form receives name, email and
+phone first hand, under its own privacy statement, and then cannot read back
+what it sent. So it keeps a copy.
 
-**The ask:** an app key with a scope (`read:registrants`) may read name, email,
-phone and status of enrolments **on threads its workspace owns**. Nothing
-beyond those threads, nothing beyond those fields.
+**For The Thread:**
 
-**Then the site:** reads the guest list, the door list and the public "who is
-coming" from The Thread, drops `festival_attendee`, and stops writing it at
-registration. One list, one place to cancel.
+- A scope (`read:registrants`): name, email, phone, status and check in of
+  enrolments, on threads the workspace owns. Nothing beyond those threads,
+  nothing beyond those fields.
+- The scope is shown to the workspace admin when the key is minted, in plain
+  words: "this app can see who registered for your events".
+- The registration form, wherever it is rendered, says that registrations are
+  held in The Thread.
 
-This is the real decision in this brief. The wall exists for a reason, so the
-scope should be visible to the workspace admin when the key is minted, and the
-privacy statement on festivaloftrust.com should name The Thread as the place
-where registrations are held.
+**Decision to make:** this widens the wall on purpose. The question is not
+technical but one of trust: may an app see the people it brought in? The
+proposal says yes, for its own workspace's threads, visibly granted.
 
-## 3. "Visible" and "open for registration" as two things
+> **Example.** With this, festivaloftrust.com drops its guest book entirely:
+> the guest list, the door list and the public "who is coming" all read from
+> The Thread. One list, one place to cancel.
 
-`status: 'active'` currently means both "the page is public" and "people may
-register". A draft is a 404 for the public. So closing registration, or
-scheduling it to open later, hides the event page on The Thread too. That is
-what happened to Lwandle: live on festivaloftrust.com, a draft in The Thread.
+## 3. Visible and open for registration, as two settings
 
-The earlier brief (`brief-thread-event-settings.md`, §3) asked to document
-`active` as "live and open". Practice says that is not enough: a festival is
-public for months before registration opens.
+**Today:** `status: 'active'` means both "the page is public" and "people may
+register". A draft is a 404 for the public. So any event that is announced
+before registration opens has to be either hidden or open.
 
-**The ask**
+**For The Thread, any workspace:**
 
-- `status` keeps meaning visibility: `draft`, `active`, `past`.
-- A separate `registration`: `closed`, `open`, `scheduled` with
-  `registration_opens_at`. The scheduled opening runs on the platform, so the
-  site can drop its own cron (`/api/cron/open-registration`).
-- Both settable through `PatchThread`.
+- `status` means visibility only: `draft`, `active`, `past`.
+- A separate `registration`: `closed`, `open`, or `scheduled` with an
+  `opens_at`. The platform opens it at that moment.
+- A public page with registration closed says so, and when it opens if known.
+- Both in the editor and in `PatchThread`.
 
-**Then the site:** publishing sets `status: active` once; the Registrations
-tab sets `registration` only. The site's `registration_opens_at` goes.
+> **Example.** Lwandle is live and listed on festivaloftrust.com while
+> The Thread shows it as a draft, because the site sets the thread back to
+> draft whenever registration is closed. With this split the site sets
+> `status` once at publishing, and drops its own cron job.
 
-## 4. Who owns a festival, visible in The Thread
+This replaces §3 of `brief-thread-event-settings.md`, which asked only to
+document `active` as "live and open". Practice showed the two need to move
+independently.
 
-The Thread shows the workspace ("Festival of Trust") as organiser of every
-festival. Which person runs Lwandle and which runs De Werkhaven is known only
-on the site (`festival.owner_id`, `festival_member`).
+## 4. Organisers and hosts as people on a thread
 
-This is §1 of `brief-thread-event-settings.md`, still open: let a thread credit
-a **person** rather than only a `thread_organiser` with a user.
+**Today:** a thread credits a `thread_organiser`, which requires a Fibre user.
+In practice the Threads list shows the workspace as organiser of everything,
+and which person runs which event is invisible.
 
-**The ask**
+**For The Thread, any workspace:**
 
-- `POST /apps/:slug/thread/threads/:id/hosts` with
-  `{ person_id, role: 'organiser' | 'host' }`, a person needing no Fibre
-  account.
-- The thread page and the Threads list show the organiser by name.
-- A filter on the Threads list: by organiser.
+- A thread credits **persons**, with a role (`organiser`, `host`,
+  `facilitator`), whether or not they have a Fibre account.
+- The thread page, the public page and the Threads list show them by name.
+- The Threads list filters by person: "my threads", "threads Ana hosts".
+- Messages can be signed by the thread's organiser rather than the workspace.
 
-The site already calls `creditOnThread` for hosts at publishing; it would
-add the owner the same way.
+**For apps:** `POST /apps/:slug/thread/threads/:id/hosts` with
+`{ person_id, role }`.
+
+This is §1 of `brief-thread-event-settings.md`, still open. Option 2 there
+(credit a person directly) remains the right one.
+
+> **Example.** Festival of Trust has organisers in several countries, none of
+> them workspace members. Today the only record of who owns which festival is
+> in the site's own database.
 
 ## 5. Messages that do what their labels promise
 
-Found on Lwandle's thread, which uses open registration:
+Found by reading one real thread's message timeline. Each applies to every
+thread.
 
-1. **The ticket only travels with "On approval".** With open registration no
-   one is approved, so no one receives a ticket. "On enrolment" needs the same
-   "sends the ticket" option, or the ticket should go with whichever message
-   confirms the place.
-2. **"Thank you" will never send**: it is anchored to the Event engagement,
-   which has no date. The thread itself has 16 June 2027. An engagement
-   without its own date could inherit the thread's, or the editor could warn
-   when saving, not only in small grey text on the timeline.
-3. **Placeholders:** only `{title}` is visible in the editor. A list of what
-   is available (`{name}`, date, place, ticket link) next to the text field
-   would let organisers write a personal message.
-4. **Approval and open registration paths side by side.** A thread shows the
-   messages for both, even though only one can ever fire. Either grey out the
-   path that does not apply, or label each with the setting it depends on.
+1. **The ticket only travels with "On approval".** On a thread with open
+   registration nobody is approved, so nobody receives a ticket. The ticket
+   should go with whichever message confirms the place: "On approval" with
+   admission, "On enrolment" without.
+2. **Messages anchored to an undated engagement never send**, and the only
+   warning is small grey text on the timeline. Either an engagement inherits
+   the thread's date, or saving warns clearly.
+3. **Placeholders are invisible.** Only `{title}` can be seen in use. A list
+   next to the text field (`{name}`, date, place, ticket link, cancel link)
+   makes personal messages possible.
+4. **Both registration paths show at once.** A thread shows the admission
+   messages and the open registration message side by side, though only one
+   path can fire. Grey out or label the path that does not apply.
 
-## 6. The agenda (carried over)
+## 6. The agenda, readable and writable by apps
 
-As in `brief-enrolment-review.md`: a per item `public` flag and an app key
-read and write for agenda items. The site then migrates
-`festival_agenda_item` into The Thread and drops the table.
+**For The Thread:** a per item `public` flag on agenda items, and app key
+read and write for a thread's agenda. **For apps:** the public page renders
+the thread's own agenda.
+
+> **Example.** festivaloftrust.com keeps its own agenda table
+> (`festival_agenda_item`) only because this door is missing, as noted in
+> `brief-enrolment-review.md`.
 
 ## Order
 
-1. **§1 Cancel.** Blocking now: test and real registrations cannot be undone.
-2. **§3 Visibility and registration apart.** Small schema change, removes a
-   visible contradiction on every festival with scheduled registration.
-3. **§5 Messages.** Mostly editor and template work; the ticket point first.
-4. **§2 Registrants for the app.** The design decision; when it lands the
-   guest book goes.
-5. **§4 Organiser as a person.**
+1. **§1 Cancel.** Blocking for every organiser now.
+2. **§3 Visible and open apart.** Small schema change, removes a visible
+   contradiction for every announced event.
+3. **§5 Messages.** Editor and template work; the ticket first.
+4. **§2 Registrants for apps.** The design decision.
+5. **§4 Organisers as people.**
 6. **§6 Agenda.**
 
 ## Done when
 
-An organiser can run a festival from festivaloftrust.com, and the site's
-database holds the plan, the people who organise, and nothing about the people
-who come. Every guest, ticket, cancellation and message lives in The Thread
-once.
+Any app on The Thread can run events without storing a single registrant,
+ticket or message of its own. For festivaloftrust.com that means its database
+holds the plan and the people who organise, and nothing about the people who
+come.
