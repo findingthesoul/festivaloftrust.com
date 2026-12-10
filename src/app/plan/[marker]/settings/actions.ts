@@ -18,6 +18,7 @@ import {
   updateAgendaItem,
   deleteAgendaItem,
 } from "@/lib/festivals";
+import { isTimezone } from "@/lib/timezones";
 import { checkTarget, cleanSlug, isValidSlug, suggestSlug } from "@/lib/campaigns";
 
 /**
@@ -145,6 +146,9 @@ export async function saveSettings(
     return { error: "places must be a whole number, or empty for no limit" };
   }
 
+  const timezone = text("timezone") ?? "Europe/Amsterdam";
+  if (!isTimezone(timezone)) return { error: "that timezone is not one we know" };
+
   const language = String(formData.get("language") ?? "en");
   if (!["en", "nl", "es", "pt", "de"].includes(language)) {
     return { error: "that language is not one The Thread knows" };
@@ -184,7 +188,7 @@ export async function saveSettings(
     summary: text("summary"),
     place: text("place"),
     starts_on: text("starts_on"),
-    timezone: text("timezone") ?? "Europe/Amsterdam",
+    timezone,
     language: language as "en" | "nl" | "es" | "pt" | "de",
     requires_approval: on("requires_approval"),
     public_interaction: interaction as "page" | "popup",
