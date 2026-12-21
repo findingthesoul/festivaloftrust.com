@@ -19,9 +19,17 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Serve the generated planner document at a clean /planner URL.
+  // Serve the generated planner document at a clean /planner URL, and the
+  // budget calculator (a single static file, public/budget.html) at /budget.
   async rewrites() {
-    return [{ source: "/planner", destination: "/planner.html" }];
+    return [
+      { source: "/planner", destination: "/planner.html" },
+      { source: "/budget", destination: "/budget.html" },
+    ];
+  },
+  // /quote is the address people tend to say out loud; it lands on /budget.
+  async redirects() {
+    return [{ source: "/quote", destination: "/budget", permanent: false }];
   },
 };
 

@@ -127,6 +127,7 @@ export default async function Page() {
             ),
             ctas: [
               { href: "/join", label: "Host a festival" },
+              { href: "/budget", label: "Estimate your budget", secondary: true, plain: true },
               { href: "/contact", label: "Talk to us first", secondary: true },
             ],
           },

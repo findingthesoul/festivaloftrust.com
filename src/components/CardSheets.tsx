@@ -30,7 +30,9 @@ export type Sheet = {
   kicker?: string;
   title: string;
   body: React.ReactNode;
-  ctas?: { href: string; label: string; secondary?: boolean }[];
+  /** `plain` renders an ordinary link: for static pages outside the app
+   *  (such as /budget), which client side navigation cannot load. */
+  ctas?: { href: string; label: string; secondary?: boolean; plain?: boolean }[];
   /** Which column the copy takes; the composition takes the other. */
   text?: "left" | "right";
   /** Where the composition sits in its column. */
@@ -390,7 +392,7 @@ export function CardSheets({
                     const cls = `inline-block rounded-lg px-7 py-3.5 font-bold transition-opacity hover:opacity-85 ${
                       cta.secondary ? "border-2" : ""
                     }`;
-                    return cta.href.startsWith("/") ? (
+                    return cta.href.startsWith("/") && !cta.plain ? (
                       <Link key={cta.href} href={cta.href} className={cls} style={style}>
                         {cta.label}
                       </Link>

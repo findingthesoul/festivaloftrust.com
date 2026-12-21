@@ -16,7 +16,7 @@ export default function Page() {
     <Doc
       title="Cookie policy"
       standfirst="The cookies this site sets, and why there is no banner about them."
-      updated="29 August 2026"
+      updated="21 December 2026"
     >
       <h2>1. What we set</h2>
       <p>
@@ -26,7 +26,19 @@ export default function Page() {
         link on every page.
       </p>
       <p>
-        A visitor who only reads the site gets no cookies at all.
+        One more, only if you use the{" "}
+        {/* A static page outside the app: a plain link, not next/link. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/budget">budget calculator</a>: a cookie named{" "}
+        <code>fot_budget_v1</code> remembers the choices you made there, such
+        as country, group size and any prices you changed, so they are still
+        there when you come back. It lasts one year. Your browser&rsquo;s own
+        storage holds the same choices if cookies are off. Your name, company,
+        email and event place are never stored: they only go onto the PDF,
+        made in your browser. Nothing from the calculator is sent to us.
+      </p>
+      <p>
+        A visitor who only reads the other pages gets no cookies at all.
       </p>
 
       <h2>2. What we do not set</h2>
