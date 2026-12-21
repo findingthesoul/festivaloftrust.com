@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festival of Trust budget</title>
+<meta name="claude:search" content="A quote calculator for the Festival of Trust. Choose a country, type, level, richness and group size, and switch on what partners give in kind, see the budget build up live, with the quote from us kept apart from the host's own costs, then enter name, company and email to download a PDF. Soft indigo page with yellow, orange and magenta circle, triangle and square marks.">
+<style>
+/* Layout idea: calm two column page. Steps on the left in three phase colours, a quote card that follows on the right, details and download at the end. */
+:root{
+  --bg:#F4F3F9; --card:#FFFFFF; --ink:#23265E; --muted:#5C6090; --line:#E1E0EE;
+  --indigo:#3B3F8F; --yellow:#E9C60F; --orange:#F0921E; --magenta:#E6197F;
+  --yellow-t:#FBF4C9; --orange-t:#FDE9CF; --magenta-t:#FBDDEC; --indigo-t:#E9EAF6;
+  --display:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-0.01em}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--indigo)}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+</style>
+</head>
+<body>
+
+<header class="top">
+<style>
+.top{padding:28px 0 8px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:19px;color:var(--indigo)}
+.brand img{height:48px;width:auto;display:block}
+.tag{color:var(--muted);font-size:14px}
+@media (max-width:560px){.tag{display:none}}
+</style>
+<div class="wrap">
+  <div class="brand"><img id="logo" alt="Festival of Trust" width="133" height="48" src="data:image/png;base64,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"></div>
+  <div class="tag">Grow trust, one pocket at a time.</div>
+</div>
+</header>
+
+<section class="hero">
+<style>
+.hero{padding:36px 0 28px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,60px);line-height:1.04;color:var(--ink)}
+.hero p{margin-top:18px;max-width:46ch;font-size:19px;color:var(--muted)}
+.hero .art{justify-self:end;width:100%;max-width:280px}
+.hero .art img{width:100%;height:auto;display:block}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero .art{display:none}.hero{padding-top:20px}}
+</style>
+<div class="wrap">
+  <div>
+    <h1>What does a Festival of Trust cost?</h1>
+    <p>Choose your setting and shape the festival. The page builds a budget and keeps two things apart: the quote from us, and the costs you pay yourself. Download it as a PDF when it fits.</p>
+  </div>
+  <div class="art" aria-hidden="true"><img alt="" src="data:image/png;base64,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" width="227" height="228"></div>
+</div>
+</section>
+
+<main class="wrap">
+<div class="layout">
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:start}
+@media (max-width:920px){.layout{gap:16px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.step{padding:20px 18px 22px;border-radius:22px}.opts{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}.qhead,.qtotal,.qcall{padding-left:18px;padding-right:18px}.qrows{padding-left:18px;padding-right:18px}.qrow.sub{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}}
+@media (max-width:640px){.layout{grid-template-columns:1fr}}
+.steps{display:grid;gap:20px}
+.step{background:var(--card);border-radius:28px;padding:26px 26px 28px;border:1px solid var(--line);--ph:var(--yellow);--pht:var(--yellow-t)}
+.step.s2{--ph:var(--orange);--pht:var(--orange-t)}
+.step.s3{--ph:var(--magenta);--pht:var(--magenta-t)}
+.step-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.step-head svg{width:38px;height:38px;flex:none}
+.step-head h2{font-size:22px}
+.step-head p{color:var(--muted);font-size:14px}
+.field{border:0;margin:0;padding:0;min-width:0}
+.field+.field{margin-top:22px}
+.field legend{padding:0;font-weight:700;font-size:15px;margin-bottom:10px}
+.field .help{color:var(--muted);font-size:14px;margin:-4px 0 10px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:520px){.opts.three{gap:6px}.opts.three .opt span.box{padding:10px 8px;border-radius:14px;text-align:center}.opts.three .opt .t{font-size:15px}.opts.three .opt .s{font-size:11.5px;line-height:1.25}}
+@media (max-width:340px){.opts.three .opt .t{font-size:13.5px}.opts.three .opt .s{font-size:10.5px}}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span.box{display:block;height:100%;padding:12px 14px;border-radius:18px;border:2px solid var(--line);background:#fff;transition:border-color .15s,background .15s}
+.opt .t{display:block;font-weight:700}
+.opt .s{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:2px}
+.dim{--lvl:0;padding:6px 2px 0}
+.dimread{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.dimname{font-family:var(--display);font-weight:700;font-size:32px;line-height:1;color:color-mix(in srgb,#E6197F calc(25% + var(--lvl) * 25%),#E9C60F)}
+.dimart{font-size:15px;color:var(--muted)}
+#richRange{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer;margin:0}
+#richRange::-webkit-slider-runnable-track{height:16px;border-radius:999px;background:linear-gradient(90deg,#FBF1C2 0%,#F4D94A 28%,#F0921E 62%,#E6197F 100%)}
+#richRange::-moz-range-track{height:16px;border-radius:999px;background:linear-gradient(90deg,#FBF1C2 0%,#F4D94A 28%,#F0921E 62%,#E6197F 100%)}
+#richRange::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-7px;border-radius:50%;background:#fff;border:4px solid var(--ink);box-shadow:0 2px 8px rgba(35,38,94,.3)}
+#richRange::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--ink);box-shadow:0 2px 8px rgba(35,38,94,.3)}
+#richRange:focus-visible{outline:3px solid var(--indigo);outline-offset:4px;border-radius:999px}
+.dimmarks{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;color:var(--muted);margin-top:0}
+.dimmarks span:first-child{text-align:left}.dimmarks span:last-child{text-align:right}.dimmarks span:not(:first-child):not(:last-child){text-align:center}
+.pifbox{padding:6px 2px 0}
+.pifread{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.pifpct{font-family:var(--display);font-weight:700;font-size:40px;line-height:1;color:var(--magenta)}
+.pifsay{font-size:15px;color:var(--ink)}
+#pifRange{width:100%;accent-color:var(--magenta);height:32px;cursor:pointer}
+.pifmarks{display:grid;grid-template-columns:repeat(5,1fr);font-size:13px;color:var(--muted);margin-top:-2px}
+.pifmarks span:first-child{text-align:left}.pifmarks span:last-child{text-align:right}.pifmarks span:not(:first-child):not(:last-child){text-align:center}
+.pifamt{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.opt input:disabled{cursor:not-allowed}
+.opt input:disabled+.box{background:#F3F3F8;border-style:dashed;color:#9A9CB8}
+.opt input:disabled+.box .s{color:#9A9CB8}
+.opt:hover .box{border-color:#C9C8E3}
+.opt input:checked+.box{border-color:var(--indigo);background:var(--pht)}
+.opt input:focus-visible+.box{outline:3px solid var(--indigo);outline-offset:2px}
+.pcount{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pcount input[type=range]{flex:1 1 220px;accent-color:var(--indigo);height:28px}
+.numbox{display:flex;align-items:center;gap:8px}
+.numbox input{width:92px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);font:inherit;font-weight:700;color:var(--ink);background:#fff}
+.numbox span{color:var(--muted);font-size:14px}
+.numbox input.red{border-color:#C8102E;background:#FDECEF;color:#8E0B21}
+.pcount input[type=range].red{accent-color:#C8102E}
+.combo .legend{display:block;font-family:var(--display);font-weight:700;font-size:16px;margin-bottom:4px}
+.combo input{width:100%;box-sizing:border-box;padding:14px 16px;border-radius:16px;border:2px solid var(--line);font:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff}
+.combo input:focus{outline:3px solid var(--indigo);outline-offset:2px;border-color:var(--indigo)}
+.warn{margin-top:12px;padding:12px 14px;border-radius:14px;background:#FDECEF;color:#8E0B21;font-size:14px;font-weight:500}
+.warn[hidden]{display:none}
+.switch{display:flex;align-items:center;gap:14px;cursor:pointer}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{width:52px;height:30px;border-radius:30px;background:#CFCEE4;position:relative;flex:none;transition:background .15s}
+.switch .track::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch input:checked+.track{background:var(--indigo)}
+.switch input:checked+.track::after{transform:translateX(22px)}
+.switch input:focus-visible+.track{outline:3px solid var(--indigo);outline-offset:2px}
+.switch .lbl{font-weight:700}
+.switch .sub{display:block;color:var(--muted);font-size:14px;font-weight:400}
+</style>
+
+<form id="config" class="steps" onsubmit="return false">
+
+  <section class="step s1">
+    <div class="step-head">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#E9C60F"/></svg>
+      <div><h2>Where, who and how many</h2><p>The country and the type decide the rates.</p></div>
+    </div>
+    <div class="field combo">
+      <label for="country" class="legend">Country</label>
+      <p class="help">Where the festival takes place. Start typing, then pick from the list.</p>
+      <input type="text" id="country" list="countries" autocomplete="off" spellcheck="false" placeholder="Start typing a country" value="Netherlands" aria-describedby="cErr">
+      <datalist id="countries"></datalist>
+      <p class="warn" id="cErr" role="alert" hidden>Pick a country from the list. The budget keeps the last country you chose.</p>
+    </div>
+    <fieldset class="field">
+      <legend>Type</legend>
+      <div class="opts two">
+        <label class="opt"><input type="radio" name="type" id="type-commercial" value="commercial" checked><span class="box"><span class="t">Commercial</span><span class="s">A company or organisation hosts</span></span></label>
+        <label class="opt"><input type="radio" name="type" id="type-society" value="society"><span class="box"><span class="t">Society</span><span class="s">A community or civic group hosts</span></span></label>
+      </div>
+    </fieldset>
+    <fieldset class="field">
+      <legend>Participants</legend>
+      <p class="help" id="pHelp">From 50 to 250 people.</p>
+      <div class="pcount">
+        <input type="range" id="pRange" min="50" max="250" step="10" value="50" aria-label="Participants, slider">
+        <div class="numbox"><input type="number" id="pNum" min="50" step="1" value="50" inputmode="numeric" aria-label="Participants, number"><span>people</span></div>
+      </div>
+      <p class="warn" id="pWarn" role="alert" hidden>Above 250 people is the red zone. A festival that size needs a conversation, so this quote is calculated for 250.</p>
+    </fieldset>
+  </section>
+
+  <section class="step s2">
+    <div class="step-head">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><path d="M5 33 L19 5 L33 33 Z" fill="#F0921E" stroke="#F0921E" stroke-width="4" stroke-linejoin="round"/></svg>
+      <div><h2>Shape the festival</h2><p>Accompaniment and richness.</p></div>
+    </div>
+    <fieldset class="field">
+      <legend>Level of accompaniment</legend>
+      <div class="opts three">
+        <label class="opt"><input type="radio" name="level" id="level-light" value="Light" disabled aria-describedby="light-note"><span class="box"><span class="t">Light</span><span class="s" id="light-note">Not available yet</span></span></label>
+        <label class="opt"><input type="radio" name="level" id="level-standard" value="Standard" checked><span class="box"><span class="t">Standard</span></span></label>
+        <label class="opt"><input type="radio" name="level" id="level-hosted" value="Hosted"><span class="box"><span class="t">Hosted</span></span></label>
+      </div>
+    </fieldset>
+    <fieldset class="field">
+      <legend>Richness of the event</legend>
+      <p class="help">More artists and more of everything around them. It changes your own costs, not the quote from us.</p>
+      <div class="dim" id="dim">
+        <div class="dimread"><span class="dimname" id="dimName">Simple</span><span class="dimart num" id="dimArt">2 artists</span></div>
+        <input type="range" id="richRange" min="0" max="3" step="1" value="0" aria-label="Richness of the event" aria-valuetext="Simple, 2 artists">
+        <div class="dimmarks" aria-hidden="true"><span>Simple</span><span>Cool</span><span>Amazing</span><span>Explosive</span></div>
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="step s3">
+    <div class="step-head">
+      <svg viewBox="0 0 38 38" aria-hidden="true"><rect x="3" y="3" width="32" height="32" rx="11" fill="#E6197F"/></svg>
+      <div><h2>Pass it on</h2><p>Part of the quote can help other festivals happen.</p></div>
+    </div>
+    <fieldset class="field">
+      <legend>Pay it forward</legend>
+      <p class="help">A share of the festival price, added on top, to help fund other festivals.</p>
+      <div class="pifbox">
+        <div class="pifread"><span class="pifpct num" id="pifPct">0%</span><span class="pifsay" id="pifSay">Nothing extra. A fair start.</span></div>
+        <input type="range" id="pifRange" min="0" max="4" step="1" value="0" list="pifTicks" aria-label="Pay it forward percentage" aria-valuetext="0 percent">
+        <datalist id="pifTicks"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option></datalist>
+        <div class="pifmarks" aria-hidden="true"><span>0%</span><span>10%</span><span>25%</span><span>50%</span><span>100%</span></div>
+        <p class="pifamt" id="pifAmt"></p>
+      </div>
+    </fieldset>
+  </section>
+
+</form>
+
+<aside class="quote" aria-label="Your festival budget">
+<style>
+.quote{position:sticky;top:16px}
+@media (max-width:640px){.quote{position:static}}
+.qcard{background:var(--card);border-radius:28px;border:1px solid var(--line);overflow:hidden}
+.qhead{padding:24px 26px 6px}
+.qhead h2{font-size:22px}
+.qhead p{color:var(--muted);font-size:14px;margin-top:2px}
+.qrows{padding:8px 26px 4px;margin:0;list-style:none}
+.qrow{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qrow:last-child{border-bottom:0}
+.grp{padding:14px 0 2px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.grp:not(:first-child){margin-top:6px}
+.qrow .l{font-weight:500}
+.qrow .n{grid-column:1;color:var(--muted);font-size:13px;line-height:1.35}
+.qrow .v{grid-row:1;grid-column:2;font-weight:700;text-align:right}
+.qrow.sub{background:var(--indigo-t);margin:6px -26px;padding:14px 26px;border:0}
+.qrow.sub .l,.qrow.sub .v{font-weight:700}
+.qrow[hidden]{display:none}
+.qtotal{background:var(--indigo);color:#fff;padding:22px 26px 24px}
+.qtotal .k{font-size:14px;opacity:.85}
+.qtotal .big{font-family:var(--display);font-weight:700;font-size:clamp(38px,5vw,52px);line-height:1.05;margin-top:2px}
+.qtotal .n{font-size:13px;opacity:.85;margin-top:6px;line-height:1.35}
+.qcall{padding:16px 26px 22px;font-size:14px;color:var(--muted);background:#fff}
+.qcall a{font-weight:700}
+</style>
+<div class="qcard">
+  <div class="qhead">
+    <h2>Your festival budget</h2>
+    <p id="qsetup" class="num">Netherlands, commercial, standard</p>
+  </div>
+  <ul class="qrows">
+    <li class="grp"><span>Quote from Festival of Trust</span></li>
+    <li class="qrow"><span class="l">Accompaniment</span><span class="v num" id="v-acc">€0</span><span class="n" id="n-acc"></span></li>
+    <li class="qrow"><span class="l">Festival kit</span><span class="v num" id="v-kit">€0</span><span class="n" id="n-kit"></span></li>
+    <li class="qrow" id="row-pif"><span class="l">Pay it forward</span><span class="v num" id="v-pif">€0</span><span class="n" id="n-pif"></span></li>
+    <li class="qrow sub"><span class="l">Your quote</span><span class="v num" id="v-quote">€0</span><span class="n" id="n-quote"></span></li>
+    <li class="grp"><span>You pay yourself, at cost. Indications.</span></li>
+    <li class="qrow"><span class="l">Artist fees</span><span class="v num" id="v-artist">€0</span><span class="n" id="n-artist"></span></li>
+    <li class="qrow"><span class="l">Out of pocket costs</span><span class="v num" id="v-oop">€0</span><span class="n">Venue, food, technical, documentation and more. Switch on what partners give in the table below.</span></li>
+    <li class="qrow" id="row-kind"><span class="l">Covered in kind</span><span class="v num" id="v-kind">€0</span><span class="n">Given by partners, so not in your cash budget.</span></li>
+  </ul>
+  <div class="qtotal">
+    <div class="k">Total festival budget</div>
+    <div class="big num" id="v-total">€0</div>
+    <div class="n" id="n-total"></div>
+  </div>
+  <div class="qcall"><a href="#get">Add your details and download the budget</a></div>
+</div>
+</aside>
+</div>
+
+<section class="breakdown" aria-labelledby="bd-h">
+<style>
+.breakdown{margin-top:28px;background:var(--card);border-radius:28px;border:1px solid var(--line);padding:26px}
+.breakdown h2{font-size:22px}
+.breakdown .lead{color:var(--muted);margin-top:4px;max-width:70ch}
+.tablewrap{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+th{font-size:13px;color:var(--muted);font-weight:500}
+th.r,td.r{text-align:right}
+th.c,td.c{text-align:center}
+tr.cov td{color:#8D90B3}
+tr.cov td.cash{font-weight:700}
+tr.cov .eur input:not(:hover):not(:focus):not(.mine){color:#8D90B3}
+.banner{margin-top:16px;padding:12px 16px;border-radius:16px;background:var(--orange-t);font-size:14px}
+.eur{display:inline-flex;align-items:center;gap:6px}
+.eur input{width:104px;padding:8px 10px;border-radius:12px;border:2px solid transparent;font:inherit;font-weight:400;color:var(--ink);background:transparent;text-align:right;cursor:text;-moz-appearance:textfield;appearance:textfield}
+.eur input::-webkit-outer-spin-button,.eur input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.eur input:hover{border-color:var(--line);background:#fff}
+.eur input:focus{border-color:var(--indigo);background:#fff;outline:none;box-shadow:0 0 0 3px rgba(59,63,143,.2)}
+.eur input.mine{font-weight:700;border-color:var(--orange);background:var(--orange-t)}
+.link{margin-top:14px;background:none;border:0;padding:6px 0;font:inherit;font-weight:700;color:var(--indigo);text-decoration:underline;cursor:pointer}
+.link[hidden]{display:none}
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;cursor:pointer}
+.kc input{-webkit-appearance:none;appearance:none;position:relative;width:46px;height:26px;margin:0;border-radius:999px;background:#C9C8E3;cursor:pointer;transition:background .18s}
+.kc input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(35,38,94,.35);transition:transform .18s}
+.kc input:checked{background:var(--indigo)}
+.kc input:checked::after{transform:translateX(20px)}
+.kc input:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.kc input,.kc input::after{transition:none}}
+td.d{color:var(--muted);font-size:13px}
+tr.tot td{font-weight:700;border-bottom:0;background:var(--indigo-t)}
+tr.tot td:first-child{border-radius:12px 0 0 12px}
+tr.tot td:last-child{border-radius:0 12px 12px 0}
+</style>
+<h2 id="bd-h">What you pay yourself</h2>
+<p class="lead">Artists and the costs around the festival are paid by the host, at cost. They are not part of our quote. If a partner gives you something, such as a venue or the food, switch it on and it leaves your cash budget. Figures for Cool, Amazing and Explosive are estimates until real quotes exist.</p>
+<p class="banner" role="note"><strong>These numbers are indications.</strong> Click a price to change it to what you expect to pay. Switch a row on when a partner gives it in kind, and it drops to zero.</p>
+<div class="tablewrap" id="tablewrap">
+  <table>
+    <thead><tr><th scope="col">Cost</th><th scope="col">Scales with</th><th scope="col" class="r">Price</th><th scope="col" class="c">Given in kind</th><th scope="col" class="r">Paid in cash</th></tr></thead>
+    <tbody id="bd-body"></tbody>
+  </table>
+</div>
+<button type="button" class="link" id="reset-prices" hidden>Back to the assumed prices</button>
+</section>
+
+<section class="get" id="get" aria-labelledby="get-h">
+<style>
+.get{margin:28px 0 12px;background:var(--card);border-radius:28px;border:1px solid var(--line);padding:26px;scroll-margin-top:16px}
+.get h2{font-size:22px}
+.get .lead{color:var(--muted);margin-top:4px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media (max-width:640px){.fgrid{grid-template-columns:1fr}}
+.f label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.f label small{font-weight:400;color:var(--muted)}
+.f input{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font:inherit;color:var(--ink);background:#fff}
+.f input:focus{border-color:var(--indigo);outline:none}
+.f input:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.f input[aria-invalid="true"]{border-color:var(--magenta)}
+.err{color:#B0125F;font-size:14px;margin-top:6px;min-height:0}
+.act{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
+.btn{font:inherit;font-weight:700;font-size:17px;padding:15px 28px;border-radius:999px;border:0;background:var(--magenta);color:#fff;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:#CC1170}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.priv{color:var(--muted);font-size:14px;max-width:48ch}
+.status{margin-top:14px;font-weight:500;min-height:1.5em}
+</style>
+<h2 id="get-h">Download your budget</h2>
+<p class="lead">Tell us who the budget is for. It takes a moment, and the PDF shows everything above.</p>
+<form id="details" novalidate onsubmit="return false">
+  <div class="fgrid">
+    <div class="f"><label for="q-name">Your name</label><input id="q-name" type="text" autocomplete="name" required><div class="err" id="e-name" role="alert"></div></div>
+    <div class="f"><label for="q-email">Email</label><input id="q-email" type="email" autocomplete="email" required><div class="err" id="e-email" role="alert"></div></div>
+    <div class="f"><label for="q-company">Company or location partner <small>(optional)</small></label><input id="q-company" type="text" autocomplete="organization"></div>
+    <div class="f"><label for="q-event">Place and date of the festival <small>(optional)</small></label><input id="q-event" type="text" autocomplete="off"></div>
+  </div>
+  <div class="act">
+    <button class="btn" id="dl" type="button">Download PDF budget</button>
+    <p class="priv">Your details stay in this browser. They are used only to write the PDF.</p>
+  </div>
+  <p class="status" id="dlstatus" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<section class="notes" aria-label="Notes">
+<style>
+.notes .legal{margin-top:10px;font-weight:700}
+.notes a{color:var(--indigo)}
+.notes{padding:8px 4px 56px;color:var(--muted);font-size:14px;display:grid;gap:4px;max-width:80ch}
+</style>
+<p>Only the quote from Festival of Trust is paid to Festival of Trust. The rest of the budget is paid by the host, at cost.</p>
+<p>Prices exclude VAT, travel and accommodation of the facilitators.</p>
+<p>Kit and final documentation are included in the festival price.</p>
+<p>Questions about your budget? Write to <a href="mailto:hello@festivaloftrust.com">hello@festivaloftrust.com</a>.</p>
+<p>Your settings are kept in a cookie on this device, so they are here when you return. Your name and email are not stored.</p>
+<p class="legal"><a href="https://festivaloftrust.com/privacy" target="_blank" rel="noopener">Privacy</a> <span aria-hidden="true">&middot;</span> <a href="https://festivaloftrust.com/terms" target="_blank" rel="noopener">Terms</a></p>
+</section>
+</main>
+
+<script src="/vendor/jspdf-2.5.1.umd.min.js"></script>
+<script>
+//CORE
+var MIN_P = 50, MAX_P = 250, BASE_P = 50, BASE_A = 3;
+// Prices only. Rates per practitioner hour, minimum kit price, and price per extra participant for a richer kit.
+var RATES = {
+  NL: { commercial: { hour: 157.14285714285714, minKit: 3600, perExtra: 21.428571428571427 },
+        society:    { hour: 112.5,              minKit: 2500, perExtra: 15 } },
+  SA: { commercial: { hour: 70.54285714285714,  minKit: 2600, perExtra: 15 },
+        society:    { hour: 61.725,             minKit: 1800, perExtra: 10.403225806451612 } }
+};
+var COUNTRY_TABLE = "AFG|Afghanistan|L;ALB|Albania|U;DZA|Algeria|U;ASM|American Samoa|H;AND|Andorra|H;AGO|Angola|M;ATG|Antigua and Barbuda|H;ARG|Argentina|U;ARM|Armenia|U;ABW|Aruba|H;AUS|Australia|H;AUT|Austria|H;AZE|Azerbaijan|U;BHS|Bahamas|H;BHR|Bahrain|H;BGD|Bangladesh|M;BRB|Barbados|H;BLR|Belarus|U;BEL|Belgium|H;BLZ|Belize|U;BEN|Benin|M;BMU|Bermuda|H;BTN|Bhutan|M;BOL|Bolivia|M;BIH|Bosnia and Herzegovina|U;BWA|Botswana|U;BRA|Brazil|U;VGB|British Virgin Islands|H;BRN|Brunei Darussalam|H;BGR|Bulgaria|H;BFA|Burkina Faso|L;BDI|Burundi|L;CPV|Cabo Verde|U;KHM|Cambodia|M;CMR|Cameroon|M;CAN|Canada|H;CYM|Cayman Islands|H;CAF|Central African Republic|L;TCD|Chad|L;CHI|Channel Islands|H;CHL|Chile|H;CHN|China|U;COL|Colombia|U;COM|Comoros|M;COD|Congo (Democratic Republic)|L;COG|Congo (Republic)|M;CRI|Costa Rica|H;CIV|Cote d'Ivoire|M;HRV|Croatia|H;CUB|Cuba|U;CUW|Curacao|H;CYP|Cyprus|H;CZE|Czechia|H;DNK|Denmark|H;DJI|Djibouti|M;DMA|Dominica|U;DOM|Dominican Republic|U;ECU|Ecuador|U;EGY|Egypt|M;SLV|El Salvador|U;GNQ|Equatorial Guinea|U;ERI|Eritrea|L;EST|Estonia|H;SWZ|Eswatini|M;ETH|Ethiopia|L;FRO|Faroe Islands|H;FJI|Fiji|U;FIN|Finland|H;FRA|France|H;PYF|French Polynesia|H;GAB|Gabon|U;GMB|Gambia|L;GEO|Georgia|U;DEU|Germany|H;GHA|Ghana|M;GIB|Gibraltar|H;GRC|Greece|H;GRL|Greenland|H;GRD|Grenada|U;GUM|Guam|H;GTM|Guatemala|U;GIN|Guinea|M;GNB|Guinea-Bissau|L;GUY|Guyana|H;HTI|Haiti|M;HND|Honduras|M;HKG|Hong Kong|H;HUN|Hungary|H;ISL|Iceland|H;IND|India|M;IDN|Indonesia|U;IRN|Iran|U;IRQ|Iraq|U;IRL|Ireland|H;IMN|Isle of Man|H;ISR|Israel|H;ITA|Italy|H;JAM|Jamaica|U;JPN|Japan|H;JOR|Jordan|U;KAZ|Kazakhstan|U;KEN|Kenya|M;KIR|Kiribati|M;XKX|Kosovo|U;KWT|Kuwait|H;KGZ|Kyrgyzstan|M;LAO|Laos|M;LVA|Latvia|H;LBN|Lebanon|M;LSO|Lesotho|M;LBR|Liberia|L;LBY|Libya|U;LIE|Liechtenstein|H;LTU|Lithuania|H;LUX|Luxembourg|H;MAC|Macao|H;MDG|Madagascar|L;MWI|Malawi|L;MYS|Malaysia|U;MDV|Maldives|U;MLI|Mali|L;MLT|Malta|H;MHL|Marshall Islands|U;MRT|Mauritania|M;MUS|Mauritius|U;MEX|Mexico|U;FSM|Micronesia|U;MDA|Moldova|U;MCO|Monaco|H;MNG|Mongolia|U;MNE|Montenegro|U;MAR|Morocco|M;MOZ|Mozambique|L;MMR|Myanmar|M;NAM|Namibia|M;NRU|Nauru|H;NPL|Nepal|M;NLD|Netherlands|H;NCL|New Caledonia|H;NZL|New Zealand|H;NIC|Nicaragua|M;NER|Niger|L;NGA|Nigeria|M;PRK|North Korea|L;MKD|North Macedonia|U;MNP|Northern Mariana Islands|H;NOR|Norway|H;OMN|Oman|H;PAK|Pakistan|M;PLW|Palau|H;PSE|Palestine (West Bank and Gaza)|M;PAN|Panama|H;PNG|Papua New Guinea|M;PRY|Paraguay|U;PER|Peru|U;PHL|Philippines|U;POL|Poland|H;PRT|Portugal|H;PRI|Puerto Rico|H;QAT|Qatar|H;ROU|Romania|H;RUS|Russia|H;RWA|Rwanda|L;KNA|Saint Kitts and Nevis|H;LCA|Saint Lucia|U;MAF|Saint Martin (French part)|H;VCT|Saint Vincent and the Grenadines|U;WSM|Samoa|U;SMR|San Marino|H;STP|Sao Tome and Principe|M;SAU|Saudi Arabia|H;SEN|Senegal|M;SRB|Serbia|U;SYC|Seychelles|H;SLE|Sierra Leone|L;SGP|Singapore|H;SXM|Sint Maarten (Dutch part)|H;SVK|Slovakia|H;SVN|Slovenia|H;SLB|Solomon Islands|M;SOM|Somalia|L;ZAF|South Africa|U;KOR|South Korea|H;SSD|South Sudan|L;ESP|Spain|H;LKA|Sri Lanka|U;SDN|Sudan|L;SUR|Suriname|U;SWE|Sweden|H;CHE|Switzerland|H;SYR|Syria|L;TJK|Tajikistan|M;TZA|Tanzania|M;THA|Thailand|U;TLS|Timor-Leste|M;TGO|Togo|M;TON|Tonga|U;TTO|Trinidad and Tobago|H;TUN|Tunisia|M;TUR|Turkiye|U;TKM|Turkmenistan|U;TCA|Turks and Caicos Islands|H;TUV|Tuvalu|U;VIR|US Virgin Islands|H;UGA|Uganda|L;UKR|Ukraine|U;ARE|United Arab Emirates|H;GBR|United Kingdom|H;USA|United States|H;URY|Uruguay|H;UZB|Uzbekistan|M;VUT|Vanuatu|M;VEN|Venezuela|M;VNM|Vietnam|U;YEM|Yemen|L;ZMB|Zambia|M;ZWE|Zimbabwe|M";
+// World Bank income group to price level. H high income 100, U upper middle 75, M lower middle 50, L low 50.
+var LEVEL_PCT = { H: 1, U: 0.75, M: 0.5, L: 0.5 };
+// Exceptions, kept from the V8 sheet: South Africa stays at 50.
+var PRICE_OVERRIDE = { ZAF: 0.5 };
+var COUNTRIES = COUNTRY_TABLE.split(';').map(function (r) { var x = r.split('|'); return { iso: x[0], name: x[1], pct: PRICE_OVERRIDE[x[0]] !== undefined ? PRICE_OVERRIDE[x[0]] : LEVEL_PCT[x[2]] }; });
+function findCountry(txt) {
+  var t = String(txt || '').trim().toLowerCase();
+  for (var i = 0; i < COUNTRIES.length; i++) if (COUNTRIES[i].name.toLowerCase() === t || COUNTRIES[i].iso.toLowerCase() === t) return COUNTRIES[i];
+  return null;
+}
+function byIso(iso) { for (var i = 0; i < COUNTRIES.length; i++) if (COUNTRIES[i].iso === iso) return COUNTRIES[i]; return COUNTRIES[0]; }
+function lerp(a, b, t) { return a + (b - a) * t; }
+var LEVELS = { Light: 45, Standard: 90, Hosted: 130 };
+var RICH = { Simple: { artists: 2, i: 0 }, Cool: { artists: 5, i: 1 }, Amazing: { artists: 8, i: 2 }, Explosive: { artists: 12, i: 3 } };
+// The host's own costs. NL and SA are the reference amounts for 50 participants and 3 artists.
+var CATS = [
+  { name: 'Venue', by: 'participants', NL: 598.15, SA: 346.5, f: [1,1.25,1.5,2] },
+  { name: 'Food and hospitality', by: 'participants', NL: 1196.3, SA: 693, f: [1,1.25,1.5,2] },
+  { name: 'Artistic contributions', by: 'artists', NL: 2157.84, SA: 1250, f: [1,1,1,1], artist: true },
+  { name: 'Technical equipment', by: 'artists', NL: 319.01, SA: 184.8, f: [1,1.25,1.5,2] },
+  { name: 'Furniture', by: 'event', NL: 159.51, SA: 92.4, f: [1,1.25,1.5,2] },
+  { name: 'Event assistance', by: 'event', NL: 319.01, SA: 184.8, f: [1,1.5,2,3] },
+  { name: 'Transport', by: 'event', NL: 239.26, SA: 138.6, f: [1,1.25,1.5,2] },
+  { name: 'Documentation', by: 'event', NL: 863.13, SA: 500, f: [1,1,1.5,2.5] },
+  { name: 'Art materials', by: 'artists', NL: 431.57, SA: 250, f: [1,1,1,1.5] },
+  { name: 'Printed materials', by: 'participants', NL: 431.57, SA: 250, f: [1,1,1.5,2] },
+  { name: 'Participant access and transport support', by: 'participants', NL: 345.25, SA: 200, f: [1,1,1,1] },
+  { name: 'Contingency', by: 'share', NL: 199.38, SA: 115.5, f: [1,1,1,1] }
+];
+var BY_LABEL = { participants: 'Participants', artists: 'Artists', event: 'The event', share: 'The cash costs' };
+var TYPE_LABEL = { commercial: 'Commercial', society: 'Society' };
+
+function computeQuote(s) {
+  var ctry = byIso(s.country || 'NLD');
+  // Price level 100% is the Netherlands, 50% is the South Africa figures of V8, 75% sits in the middle.
+  var t = (1 - ctry.pct) / 0.5;
+  var rn = RATES.NL[s.type], rs = RATES.SA[s.type];
+  var r = { hour: lerp(rn.hour, rs.hour, t), minKit: lerp(rn.minKit, rs.minKit, t), perExtra: lerp(rn.perExtra, rs.perExtra, t) };
+  function cv(c) { return lerp(c.NL, c.SA, t); }
+  var req = Math.floor(Number(s.participants)) || MIN_P;
+  var P = Math.min(MAX_P, Math.max(MIN_P, req));
+  var hours = LEVELS[s.level];
+  var acc = Math.round(hours * r.hour);
+  var kit = Math.round(r.minKit + Math.max(0, P - MIN_P) * r.perExtra);
+  var price = acc + kit;
+  var pif = Math.round(price * s.pif);
+  var quoteTotal = price + pif;
+  var rich = RICH[s.richness];
+  var A = rich.artists;
+  var kinds = s.kinds || [];
+  var ov = s.overrides || [];
+  var refSum = 0, cashRaw = 0, i;
+  for (i = 0; i < CATS.length - 1; i++) refSum += cv(CATS[i]);
+  var items = [];
+  for (i = 0; i < CATS.length; i++) {
+    var c = CATS[i], v;
+    var factor = c.f[rich.i];
+    var share = c.by === 'share';
+    var covered = !!kinds[i] && !share;
+    var own = (ov[i] !== null && ov[i] !== undefined && isFinite(ov[i]) && ov[i] >= 0) ? Math.round(ov[i]) : null;
+    if (c.by === 'participants') v = P * (cv(c) / BASE_P) * factor;
+    else if (c.by === 'artists') v = A * (cv(c) / BASE_A) * factor;
+    else if (c.by === 'event') v = cv(c) * factor;
+    else v = (cv(c) / refSum) * cashRaw * factor;
+    var assumed = Math.round(v);
+    var amount = own !== null ? own : assumed;
+    if (!share && !covered) cashRaw += (own !== null ? own : v);
+    items.push({ name: c.name, by: BY_LABEL[c.by], assumed: assumed, amount: amount, adjusted: own !== null && own !== assumed, covered: covered, artist: !!c.artist, share: share });
+  }
+  var artist = 0, oop = 0, coveredValue = 0, fullCost = 0;
+  items.forEach(function (it) {
+    fullCost += it.amount;
+    if (it.covered) coveredValue += it.amount;
+    else if (it.artist) artist += it.amount;
+    else oop += it.amount;
+  });
+  var yours = artist + oop;
+  return { P: P, requested: req, over: req > MAX_P, hours: hours, artists: A, acc: acc, kit: kit, price: price, pif: pif,
+           quoteTotal: quoteTotal, artist: artist, oop: oop, yours: yours, covered: coveredValue, fullCost: fullCost,
+           total: quoteTotal + yours, items: items, richer: P > MIN_P, s: s, country: ctry };
+}
+
+function money(n) { return '\u20AC' + Math.round(n).toLocaleString('en-GB'); }
+
+function safe(str) {
+  // jsPDF standard fonts hold Latin text. Keep what they can draw and fold the rest.
+  return String(str || '').normalize('NFC').split('').map(function (ch) {
+    var code = ch.charCodeAt(0);
+    if (code === 0x20AC || (code >= 32 && code <= 126) || (code >= 160 && code <= 255)) return ch;
+    var fold = { '\u0141': 'L', '\u0142': 'l', '\u00D8': 'O', '\u00F8': 'o', '\u0110': 'D', '\u0111': 'd', '\u00DF': 'ss', '\u00C6': 'AE', '\u00E6': 'ae', '\u0152': 'OE', '\u0153': 'oe', '\u0131': 'i' };
+    if (fold[ch]) return fold[ch];
+    var base = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return /^[\x20-\x7e]+$/.test(base) ? base : '?';
+  }).join('');
+}
+
+function buildPdf(JsPDF, q, d) {
+  var doc = new JsPDF({ unit: 'mm', format: 'a4' });
+  var W = 210, M = 18, R = W - M, y = 0;
+  var LOGO = d.logo || null;
+  var LOGO_R = 2.7719;
+  var C = { indigo: [59,63,143], ink: [35,38,94], muted: [100,104,148], yellow: [233,198,15], orange: [240,146,30], magenta: [230,25,127], line: [222,222,236], tint: [233,234,246], white: [255,255,255] };
+  function ink(c) { doc.setTextColor(c[0], c[1], c[2]); }
+  function fill(c) { doc.setFillColor(c[0], c[1], c[2]); }
+  function stroke(c) { doc.setDrawColor(c[0], c[1], c[2]); }
+  function font(style, size) { doc.setFont('helvetica', style); doc.setFontSize(size); }
+  function header() {
+    if (LOGO) { try { doc.addImage(LOGO, 'PNG', M, 12, 18 * LOGO_R, 18); } catch (e) {} }
+    else { font('bold', 20); ink(C.ink); doc.text('Festival of Trust', M, 22); }
+    font('bold', 14); ink(C.ink); doc.text('Festival budget', R, 20, { align: 'right' });
+    font('normal', 9); ink(C.muted); doc.text(d.date, R, 26, { align: 'right' });
+    y = 42;
+  }
+  function ensure(h) { if (y + h > 276) { doc.addPage(); y = 20; } }
+  function heading(t) {
+    ensure(14);
+    font('bold', 9); ink(C.muted); doc.text(safe(t).toUpperCase(), M, y);
+    stroke(C.line); doc.setLineWidth(0.3); doc.line(M, y + 2.2, R, y + 2.2);
+    y += 8;
+  }
+  function pair(label, value, x, w) {
+    font('normal', 8.5); ink(C.muted); doc.text(label, x, y);
+    font('bold', 10.5); ink(C.ink);
+    var lines = doc.splitTextToSize(safe(value) || 'None', w);
+    doc.text(lines, x, y + 5);
+    return 5 + lines.length * 4.6;
+  }
+  function line(label, note, amount, opts) {
+    opts = opts || {};
+    ensure(opts.band ? 18 : 11);
+    if (opts.band) { fill(C.tint); doc.roundedRect(M - 3, y - 5.5, R - M + 6, note ? 13 : 10, 2.5, 2.5, 'F'); }
+    font(opts.bold ? 'bold' : 'normal', 10.5); ink(C.ink); doc.text(label, M, y);
+    doc.text(amount, R, y, { align: 'right' });
+    if (note) { font('normal', 8.5); ink(C.muted); doc.text(safe(note), M, y + 4.4); }
+    y += note ? 11 : 8;
+    if (opts.band) y += 3;
+    else { stroke(C.line); doc.setLineWidth(0.2); doc.line(M, y - 4.2, R, y - 4.2); }
+  }
+
+  header();
+
+  heading('Prepared for');
+  var half = (R - M) / 2 - 4;
+  var h1 = pair('Name', d.name, M, half);
+  var h2 = pair('Email', d.email, M + half + 8, half);
+  y += Math.max(h1, h2) + 3;
+  var h3 = pair('Company or location partner', d.company || 'Not given', M, half);
+  var h4 = pair('Festival place and date', d.event || 'Not given', M + half + 8, half);
+  y += Math.max(h3, h4) + 6;
+
+  heading('Your festival');
+  var s = q.s;
+  var rowsA = [
+    ['Country', q.country.name], ['Type', TYPE_LABEL[s.type]],
+    ['Level of accompaniment', s.level], ['Richness', s.richness + ', ' + q.artists + ' artists'],
+    ['Participants', q.over ? q.P + ' (you asked for ' + q.requested + ')' : String(q.P)], ['Pay it forward', Math.round(s.pif * 100) + '%']
+  ];
+  for (var i = 0; i < rowsA.length; i += 2) {
+    var a = pair(rowsA[i][0], rowsA[i][1], M, half);
+    var b = pair(rowsA[i + 1][0], rowsA[i + 1][1], M + half + 8, half);
+    y += Math.max(a, b) + 3;
+  }
+  y += 3;
+
+  heading('Quote from Festival of Trust');
+  line('Accompaniment', q.s.level + ' level', money(q.acc));
+  line('Festival kit', q.richer ? 'A richer kit for ' + q.P + ' participants' : 'Minimum kit price', money(q.kit));
+  if (q.pif > 0) line('Pay it forward', Math.round(s.pif * 100) + '% of the festival price, added on top', money(q.pif));
+  line('Quote total', 'Kit and final documentation are included.', money(q.quoteTotal), { bold: true, band: true });
+  y += 3;
+
+  heading('Paid by you, at cost');
+  line('Artist fees', q.artist ? 'Paid by the host to the artists' : 'Covered in kind', money(q.artist));
+  line('Out of pocket costs', 'Paid by the host. See the table below.', money(q.oop));
+  if (q.covered > 0) line('Covered in kind', 'Given by partners, so not in your cash budget', money(q.covered));
+  y += 2;
+  ensure(30);
+  fill(C.indigo); doc.roundedRect(M - 3, y - 4, R - M + 6, 26, 5, 5, 'F');
+  font('normal', 10); ink(C.white); doc.text('Total festival budget', M + 3, y + 3);
+  font('bold', 21); doc.text(money(q.total), R - 3, y + 12, { align: 'right' });
+  font('normal', 8.5); doc.text('Quote ' + money(q.quoteTotal) + ' plus your own costs ' + money(q.yours), M + 3, y + 12);
+  doc.text('Only the quote is paid to Festival of Trust.', M + 3, y + 17.5);
+  y += 35;
+
+  ensure(92);
+  heading('Your own costs in detail');
+  font('normal', 8.5); ink(C.muted); doc.text('Indications. Prices are assumptions, and a * marks a price you changed.', M, y - 1); y += 5;
+  font('bold', 8.5); ink(C.muted);
+  doc.text('Cost', M, y); doc.text('Scales with', M + 78, y);
+  doc.text('Price', R - 32, y, { align: 'right' }); doc.text('Paid in cash', R, y, { align: 'right' });
+  y += 3; stroke(C.line); doc.line(M, y, R, y); y += 5;
+  var cash = 0;
+  q.items.forEach(function (it) {
+    ensure(8);
+    font('normal', 9.5); ink(C.ink);
+    var nm = doc.splitTextToSize(safe(it.name), 74);
+    doc.text(nm, M, y);
+    ink(C.muted); doc.text(it.by, M + 78, y);
+    ink(it.covered ? C.muted : C.ink); doc.text(money(it.amount) + (it.adjusted ? ' *' : ''), R - 32, y, { align: 'right' });
+    if (it.covered) { ink(C.muted); doc.text('In kind, ' + money(0), R, y, { align: 'right' }); }
+    else { doc.text(money(it.amount), R, y, { align: 'right' }); cash += it.amount; }
+    y += 4.6 * nm.length + 2.2;
+  });
+  stroke(C.line); doc.line(M, y - 3.2, R, y - 3.2); y += 1.5;
+  font('bold', 9.5); ink(C.ink); doc.text('Total', M, y);
+  doc.text(money(q.fullCost), R - 32, y, { align: 'right' }); doc.text(money(cash), R, y, { align: 'right' });
+  y += 10;
+
+  ensure(30);
+  heading('Notes');
+  font('normal', 9); ink(C.muted);
+  ['Only the quote from Festival of Trust is paid to Festival of Trust. The rest of the budget is paid by the host, at cost.',
+   'Questions? Write to hello@festivaloftrust.com.',
+   'The costs you pay yourself are indications, not offers. Change them to what you expect to pay.',
+   'Prices exclude VAT, travel and accommodation of the facilitators.',
+   'Kit and final documentation are included in the festival price.',
+   'Costs for Cool, Amazing and Explosive festivals are estimates until real quotes exist.',
+   'This is an indicative budget based on the choices above.']
+   .concat(q.over ? ['Groups above ' + MAX_P + ' participants need a conversation. This budget is calculated for ' + MAX_P + '.'] : [])
+   .forEach(function (t) {
+    var ls = doc.splitTextToSize(t, R - M);
+    ensure(ls.length * 4.4 + 2);
+    doc.text(ls, M, y); y += ls.length * 4.4 + 1.2;
+  });
+
+  var n = doc.getNumberOfPages();
+  for (var p = 1; p <= n; p++) {
+    doc.setPage(p);
+    stroke(C.line); doc.setLineWidth(0.3); doc.line(M, 284, R, 284);
+    font('normal', 8.5); ink(C.muted);
+    doc.text('Grow trust, one pocket at a time.', M, 289);
+    doc.text('hello@festivaloftrust.com', R, 289, { align: 'right' });
+    if (n > 1) doc.text('Page ' + p + ' of ' + n, W / 2, 289, { align: 'center' });
+  }
+  return doc;
+}
+//ENDCORE
+</script>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var last = null;
+  var ov = CATS.map(function () { return null; });
+
+  function checked(name) { return document.querySelector('input[name="' + name + '"]:checked'); }
+  // Country: a typed field with a datalist. The budget keeps the last valid choice.
+  var RICH_NAMES = ['Simple', 'Cool', 'Amazing', 'Explosive'];
+  var PIF_STEPS = [0, 0.1, 0.25, 0.5, 1];
+  var PIF_SAY = ['Nothing extra. A fair start.', 'A small push forward.', 'A quarter goes onward.', 'Half of it travels on.', 'Doubled. Somebody else gets a festival too.'];
+  var currentIso = 'NLD';
+  (function fillCountries() {
+    var dl = $('countries');
+    COUNTRIES.forEach(function (c) { var o = document.createElement('option'); o.value = c.name; dl.appendChild(o); });
+    $('country').value = byIso(currentIso).name;
+  })();
+  function syncCountry(final) {
+    var el = $('country'), c = findCountry(el.value);
+    if (c) { currentIso = c.iso; $('cErr').hidden = true; if (final) el.value = c.name; }
+    else if (final) { $('cErr').hidden = el.value.trim() === ''; el.value = byIso(currentIso).name; }
+  }
+  $('country').addEventListener('input', function () { syncCountry(false); render(); });
+  $('country').addEventListener('change', function () { syncCountry(true); render(); });
+  $('country').addEventListener('blur', function () { syncCountry(true); render(); });
+  $('country').addEventListener('focus', function () { this.select(); });
+  function readState() {
+    return {
+      country: currentIso, type: checked('type').value, level: checked('level').value,
+      richness: RICH_NAMES[Number($('richRange').value)], participants: Number($('pNum').value) || MIN_P,
+      pif: PIF_STEPS[Number($('pifRange').value)],
+      kinds: CATS.map(function (c, i) { var e = $('kind-' + i); return !!(e && e.checked); }),
+      overrides: ov.slice()
+    };
+  }
+
+  // The cost table is built once, so ticks survive every update.
+  (function buildTable() {
+    var body = $('bd-body');
+    CATS.forEach(function (c, i) {
+      var tr = document.createElement('tr'); tr.id = 'tr-' + i;
+      var t1 = document.createElement('td'); t1.className = 'cost'; t1.textContent = c.name; tr.appendChild(t1);
+      var t2 = document.createElement('td'); t2.className = 'd'; tr.appendChild(t2);
+      var t3 = document.createElement('td'); t3.className = 'r';
+      var w = document.createElement('span'); w.className = 'eur'; w.appendChild(document.createTextNode('\u20AC'));
+      var pin = document.createElement('input'); pin.type = 'number'; pin.min = '0'; pin.step = '1'; pin.id = 'price-' + i; pin.inputMode = 'numeric';
+      pin.setAttribute('aria-label', 'Price of ' + c.name + ', in euro. Click to change.'); pin.title = 'Click to change';
+      pin.addEventListener('focus', function () { pin.select(); });
+      w.appendChild(pin); t3.appendChild(w); tr.appendChild(t3);
+      var t4 = document.createElement('td'); t4.className = 'c';
+      if (c.by === 'share') { t4.textContent = 'Always cash'; t4.style.color = 'var(--muted)'; t4.style.fontSize = '13px'; }
+      else {
+        var lab = document.createElement('label'); lab.className = 'kc'; lab.htmlFor = 'kind-' + i;
+        var inp = document.createElement('input'); inp.type = 'checkbox'; inp.setAttribute('role', 'switch'); inp.id = 'kind-' + i; inp.setAttribute('aria-label', c.name + ' is given in kind');
+        lab.appendChild(inp); t4.appendChild(lab);
+      }
+      tr.appendChild(t4);
+      var t5 = document.createElement('td'); t5.className = 'r num cash'; tr.appendChild(t5);
+      body.appendChild(tr);
+      pin.addEventListener('input', function () {
+        var v = pin.value.trim();
+        if (v === '' || !isFinite(Number(v)) || Number(v) < 0) ov[i] = null; else ov[i] = Math.round(Number(v));
+        render();
+      });
+      pin.addEventListener('blur', function () { if (pin.value.trim() === '') { ov[i] = null; render(); } });
+    });
+    var tot = document.createElement('tr'); tot.className = 'tot';
+    [['Total', ''], ['', ''], ['', 'r num'], ['', ''], ['', 'r num']].forEach(function (x, k) {
+      var td = document.createElement('td'); td.textContent = x[0]; if (x[1]) td.className = x[1];
+      if (k === 2) td.id = 'tot-full'; if (k === 4) td.id = 'tot-cash'; tot.appendChild(td);
+    });
+    body.appendChild(tot);
+  })();
+
+  var afterRender = function () {};
+  function render() {
+    var s = readState();
+    var q = computeQuote(s);
+    last = q;
+    var over = q.over;
+    $('pWarn').hidden = !over;
+    $('pNum').classList.toggle('red', over);
+    $('pRange').classList.toggle('red', over);
+    $('qsetup').textContent = q.country.name + ', ' + TYPE_LABEL[s.type].toLowerCase() + ', ' + s.level.toLowerCase() + ', ' + s.richness.toLowerCase();
+    $('v-acc').textContent = money(q.acc);
+    $('n-acc').textContent = s.level + ' level';
+    $('v-kit').textContent = money(q.kit);
+    $('n-kit').textContent = q.richer ? 'Kit for ' + q.P + ' participants' : 'Minimum kit price';
+    $('row-pif').hidden = q.pif === 0;
+    var pi = PIF_STEPS.indexOf(s.pif);
+    $('pifPct').textContent = Math.round(s.pif * 100) + '%';
+    $('pifSay').textContent = PIF_SAY[pi];
+    $('pifRange').setAttribute('aria-valuetext', Math.round(s.pif * 100) + ' percent');
+    $('pifAmt').textContent = q.pif ? 'That is ' + money(q.pif) + ' on top of the festival price of ' + money(q.price) + '.' : 'No amount added to the festival price of ' + money(q.price) + '.';
+    var ri = RICH_NAMES.indexOf(s.richness);
+    $('dim').style.setProperty('--lvl', ri);
+    $('dimName').textContent = s.richness;
+    $('dimArt').textContent = q.artists + ' artists';
+    $('richRange').setAttribute('aria-valuetext', s.richness + ', ' + q.artists + ' artists');
+    $('v-pif').textContent = money(q.pif);
+    $('n-pif').textContent = Math.round(s.pif * 100) + '% of the festival price, added on top';
+    $('v-quote').textContent = money(q.quoteTotal);
+    $('n-quote').textContent = 'Kit and final documentation are included. This is the amount paid to Festival of Trust.';
+    $('v-artist').textContent = money(q.artist);
+    $('n-artist').textContent = q.artist ? 'Paid by you to the artists. ' + q.artists + ' artists.' : 'Covered in kind.';
+    $('v-oop').textContent = money(q.oop);
+    $('row-kind').hidden = q.covered === 0;
+    $('v-kind').textContent = money(q.covered);
+    $('v-total').textContent = money(q.total);
+    $('n-total').textContent = 'Quote ' + money(q.quoteTotal) + ' plus your own costs ' + money(q.yours);
+
+    var cash = 0, anyOv = false;
+    q.items.forEach(function (it, i) {
+      var tr = $('tr-' + i), pin = $('price-' + i);
+      tr.classList.toggle('cov', it.covered);
+      tr.children[1].textContent = it.by;
+      var mine = ov[i] !== null;
+      if (mine) anyOv = true;
+      pin.classList.toggle('mine', mine);
+      if (document.activeElement !== pin) pin.value = String(it.amount);
+      tr.children[4].textContent = it.covered ? '\u20AC0' : money(it.amount);
+      if (!it.covered) cash += it.amount;
+    });
+    $('reset-prices').hidden = !anyOv;
+    var full = 0; q.items.forEach(function (it) { full += it.amount; });
+    $('tot-full').textContent = money(full);
+    $('tot-cash').textContent = money(cash);
+    afterRender();
+  }
+
+  // Participants: slider and number stay in step. The number never counts below the minimum.
+  $('pRange').addEventListener('input', function () { $('pNum').value = $('pRange').value; render(); });
+  $('pNum').addEventListener('input', function () {
+    var v = Number($('pNum').value);
+    if (v >= MIN_P) $('pRange').value = Math.min(v, MAX_P);
+    render();
+  });
+  $('pNum').addEventListener('change', function () {
+    var v = Math.floor(Number($('pNum').value));
+    if (!v || v < MIN_P) v = MIN_P;
+    $('pNum').value = v; $('pRange').value = Math.min(v, MAX_P); render();
+  });
+  $('config').addEventListener('change', render);
+  $('config').addEventListener('input', render);
+  $('bd-body').addEventListener('change', render);
+  $('reset-prices').addEventListener('click', function () { ov = CATS.map(function () { return null; }); render(); });
+
+  function details() {
+    var d = { name: $('q-name').value.trim(), email: $('q-email').value.trim(), company: $('q-company').value.trim(), event: $('q-event').value.trim() };
+    d.logo = $('logo').src;
+    d.date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    return d;
+  }
+  function validate(d) {
+    var ok = true;
+    var nameBad = d.name.length < 2;
+    var mailBad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email);
+    $('e-name').textContent = nameBad ? 'Add your name so we can put it on the budget.' : '';
+    $('e-email').textContent = mailBad ? 'Add an email address that looks like name@company.com.' : '';
+    $('q-name').setAttribute('aria-invalid', nameBad);
+    $('q-email').setAttribute('aria-invalid', mailBad);
+    if (nameBad) { $('q-name').focus(); ok = false; }
+    else if (mailBad) { $('q-email').focus(); ok = false; }
+    return ok;
+  }
+  function fileName(d) {
+    var who = (d.company || d.name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || 'budget';
+    var t = new Date();
+    var stamp = t.getFullYear() + ('0' + (t.getMonth() + 1)).slice(-2) + ('0' + t.getDate()).slice(-2);
+    return 'Festival_of_Trust_budget_' + who + '_' + stamp + '.pdf';
+  }
+  async function saveBlob(blob, name) {
+    try {
+      var dls = (window.claude && window.claude.use) ? await window.claude.use('downloads') : null;
+      if (dls) { await dls.save({ filename: name, data: blob }); return 'saved'; }
+    } catch (e) { if (e && e.code === 'declined') return 'declined'; }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    return 'saved';
+  }
+  $('dl').addEventListener('click', async function () {
+    var st = $('dlstatus'); st.textContent = '';
+    var d = details();
+    if (!validate(d)) return;
+    if (!window.jspdf) { st.textContent = 'The PDF tool did not load. Check your connection and try again.'; return; }
+    $('dl').disabled = true;
+    try {
+      var q = computeQuote(readState());
+      var doc = buildPdf(window.jspdf.jsPDF, q, d);
+      var blob = doc.output('blob');
+      var res = await saveBlob(blob, fileName(d));
+      st.textContent = res === 'declined' ? 'The download was cancelled. Press the button to try again.' : 'Your budget is ready. Check your downloads.';
+    } catch (e) {
+      st.textContent = 'The budget could not be written. Please try again.';
+    }
+    $('dl').disabled = false;
+  });
+
+  // Settings live in a cookie, with localStorage as a fallback. Personal details are never saved.
+  var KEY = 'fot_budget_v1';
+  function store(str) {
+    try { document.cookie = KEY + '=' + encodeURIComponent(str) + ';max-age=31536000;path=/;SameSite=Lax'; } catch (e) {}
+    try { window.localStorage.setItem(KEY, str); } catch (e) {}
+  }
+  function load() {
+    var m = null;
+    try { m = document.cookie.split('; ').filter(function (c) { return c.indexOf(KEY + '=') === 0; })[0]; } catch (e) {}
+    if (m) { try { return JSON.parse(decodeURIComponent(m.slice(KEY.length + 1))); } catch (e) {} }
+    try { var l = window.localStorage.getItem(KEY); if (l) return JSON.parse(l); } catch (e) {}
+    return null;
+  }
+  function apply(d) {
+    if (!d || typeof d !== 'object') return;
+    function pick(name, v) { var els = document.querySelectorAll('input[name="' + name + '"]'); for (var i = 0; i < els.length; i++) if (els[i].value === String(v)) els[i].checked = true; }
+        if (d.richness && RICH_NAMES.indexOf(d.richness) >= 0) $('richRange').value = RICH_NAMES.indexOf(d.richness);
+    ['type', 'level'].forEach(function (n) { if (d[n] && !(n === 'level' && d[n] === 'Light')) pick(n, d[n]); });
+    if (d.country && findCountry(d.country)) { currentIso = findCountry(d.country).iso; $('country').value = byIso(currentIso).name; }
+    if (d.pif !== undefined) { var pi = PIF_STEPS.indexOf(Number(d.pif)); if (pi >= 0) $('pifRange').value = pi; }
+    var P = Math.floor(Number(d.participants));
+    if (P >= MIN_P && P <= 5000) { $('pNum').value = P; $('pRange').value = Math.min(P, MAX_P); }
+    if (Array.isArray(d.kinds)) d.kinds.forEach(function (k, i) { var e = $('kind-' + i); if (e) e.checked = !!k; });
+    if (Array.isArray(d.ov)) d.ov.forEach(function (v, i) { if (i < ov.length) ov[i] = (typeof v === 'number' && isFinite(v) && v >= 0) ? v : null; });
+  }
+  afterRender = function () {
+    var s = readState();
+    store(JSON.stringify({ country: s.country, type: s.type, level: s.level, richness: s.richness, participants: s.participants, pif: s.pif, kinds: s.kinds, ov: ov }));
+  };
+  apply(load());
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
