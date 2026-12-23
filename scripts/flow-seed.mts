@@ -1,0 +1,165 @@
+// Writes the nine steps from src/lib/festival-plan.ts into the Flow seed.
+//
+//   node --experimental-strip-types scripts/flow-seed.mts
+//
+// Three files come out of one source, so a new edition of the Playbook is one
+// edit in festival-plan.ts and one run of this script:
+//
+//   supabase/seed/fot_festival_flow.sql         creates the flow (new workspace)
+//   supabase/seed/fot_festival_graph.json       the same flow as a graph
+//   supabase/seed/fot_festival_flow_update.sql  rewrites an existing flow
+//
+// The update keeps the flow, its version and every run. Step copy (meta and
+// description) changes for running festivals too, because runs read it from
+// the step. Default tasks only seed new runs: a festival already under way
+// keeps the tasks it started with.
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+// Node strips the types and needs the real file name; the app's tsconfig
+// does not allow .ts imports, and this script is not part of the app.
+// @ts-expect-error TS5097
+import { STEPS } from "../src/lib/festival-plan.ts";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const seedDir = resolve(root, "supabase/seed");
+const flowPath = resolve(seedDir, "fot_festival_flow.sql");
+const graphPath = resolve(seedDir, "fot_festival_graph.json");
+const updatePath = resolve(seedDir, "fot_festival_flow_update.sql");
+
+const KEY_OF = (verb: string) => verb.toLowerCase();
+const PHASE_LABEL = { orientation: "Orientation", doing: "Doing", culmination: "Culmination" };
+const kindOf = (i: number) => (i === 0 ? "entry" : i === STEPS.length - 1 ? "end_positive" : "normal");
+
+/** SQL string literal. */
+const q = (s: string) => `'${s.replace(/'/g, "''")}'`;
+
+function metaOf(s: (typeof STEPS)[number]) {
+  const m: Record<string, string> = {
+    purpose: s.purpose,
+    trap: s.trap,
+    reflection: s.reflection,
+    what_good_looks_like: s.whatGoodLooksLike,
+  };
+  if (s.readiness) m.readiness = s.readiness;
+  return m;
+}
+
+// 1. The create seed: replace the step blocks, keep the header and the footer.
+{
+  const sql = readFileSync(flowPath, "utf8");
+  const start = sql.indexOf("  -- 1 Listen");
+  const end = sql.indexOf("  raise notice 'seeded fot_festival");
+  if (start < 0 || end < 0) throw new Error("fot_festival_flow.sql: step block anchors not found");
+
+  const blocks = STEPS.map((s, i) => {
+    const tasks = s.tasks
+      .map(
+        (t, n) => `  insert into public.flow_step_default_task
+    (step_id, title, actor_type, ordinal)
+  values (v_step, ${q(t)}, 'personal', ${n});`,
+      )
+      .join("\n");
+    return `  -- ${s.id} ${s.verb}
+  insert into public.flow_step
+    (flow_version_id, key, name, description, kind, ordinal, group_key, group_label, meta)
+  values
+    (v_version, ${q(KEY_OF(s.verb))}, ${q(s.verb)}, ${q(s.purpose)}, ${q(kindOf(i))}, ${i},
+     ${q(s.phase)}, ${q(PHASE_LABEL[s.phase])},
+     ${q(JSON.stringify(metaOf(s)))}::jsonb)
+  returning id into v_step;
+
+${tasks}
+
+  if v_prev is not null then
+    insert into public.flow_transition (flow_version_id, from_step_id, to_step_id, label, ordinal)
+    values (v_version, v_prev, v_step, 'Next', 0);
+  end if;
+  v_prev := v_step;
+
+
+`;
+  }).join("");
+
+  writeFileSync(flowPath, sql.slice(0, start) + blocks + sql.slice(end));
+}
+
+// 2. The graph: same steps, positions and transitions kept as they are.
+{
+  const graph = JSON.parse(readFileSync(graphPath, "utf8"));
+  for (const s of STEPS) {
+    const node = graph.steps.find((n: { key: string }) => n.key === KEY_OF(s.verb));
+    if (!node) throw new Error(`fot_festival_graph.json: no step ${KEY_OF(s.verb)}`);
+    node.description = s.purpose;
+    node.meta = metaOf(s);
+  }
+  graph.step_default_tasks = STEPS.flatMap((s) =>
+    s.tasks.map((title, ordinal) => ({ step_key: KEY_OF(s.verb), title, actor_type: "personal", ordinal })),
+  );
+  writeFileSync(graphPath, JSON.stringify(graph, null, 2) + "\n");
+}
+
+// 3. The update for a flow that already exists.
+{
+  const steps = STEPS.map((s) => {
+    const key = q(KEY_OF(s.verb));
+    const tasks = s.tasks
+      .map((t, n) => `    (v_step, ${q(t)}, 'personal', ${n})`)
+      .join(",\n");
+    return `  -- ${s.id} ${s.verb}
+  update public.flow_step
+     set description = ${q(s.purpose)},
+         meta = meta || ${q(JSON.stringify(metaOf(s)))}::jsonb
+   where flow_version_id = v_version and key = ${key}
+  returning id into v_step;
+  if v_step is null then
+    raise exception 'step ${KEY_OF(s.verb)} not found in version %', v_version;
+  end if;
+
+  delete from public.flow_step_default_task where step_id = v_step;
+  insert into public.flow_step_default_task (step_id, title, actor_type, ordinal) values
+${tasks};
+`;
+  }).join("\n");
+
+  const sql = `-- ============================================================================
+-- Festival of Trust: bring the existing nine step flow in line with
+-- src/lib/festival-plan.ts. Generated by scripts/flow-seed.mts; edit the
+-- source, not this file.
+--
+-- Run this in the Supabase SQL editor for The Fibre, once the flow exists
+-- (fot_festival_flow.sql). It changes the current version in place:
+--
+--   step copy (description and meta)  reaches every festival, running ones too
+--   default tasks                      seed festivals started from now on;
+--                                      running festivals keep their own tasks
+--
+-- One transaction: if any step is missing, nothing changes.
+-- ============================================================================
+
+do $$
+declare
+  v_ws      uuid;
+  v_version uuid;
+  v_step    uuid;
+begin
+  select id into v_ws from public.workspace where slug = 'festival-of-trust-7va1';
+  if v_ws is null then
+    raise exception 'workspace festival-of-trust-7va1 not found';
+  end if;
+
+  select current_version_id into v_version
+    from public.flow_definition
+   where workspace_id = v_ws and system_key = 'fot_festival';
+  if v_version is null then
+    raise exception 'fot_festival has no current version; run fot_festival_flow.sql first';
+  end if;
+
+${steps}
+  raise notice 'updated fot_festival version %', v_version;
+end $$;
+`;
+  writeFileSync(updatePath, sql);
+}
+
+console.log("flow seed written from festival-plan.ts");
